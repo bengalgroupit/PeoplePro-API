@@ -1,4 +1,5 @@
 ﻿
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using PeoplePro.DbContext;
@@ -18,6 +19,8 @@ public class NotificationController(
     private readonly Notification _notification = new(configuration);
 
     [HttpPost("create")]
+    [Authorize]
+    [NotifierOnly]
     public async Task<IActionResult> SendNotification([FromBody] NotificationDto data)
     {
         var notificationController = this;

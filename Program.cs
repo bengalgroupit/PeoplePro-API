@@ -25,6 +25,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 builder.Services.AddSingleton<IHubManager, HubManager>();
+builder.Services.AddSingleton<IPushNotifier, PushNotifier>();
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policyBuilder =>

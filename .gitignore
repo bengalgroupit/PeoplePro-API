@@ -3,6 +3,9 @@
 ##
 ## Get latest from `dotnet new gitignore`
 
+# Firebase service account key (secret)
+firebase-service-account*.json
+
 # dotenv files
 .env
 
